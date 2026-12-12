@@ -566,6 +566,44 @@ if (empty($enabledAccounts)) {
     die("提示：没有已开启自动打卡的账号。请在前端开启。\n");
 }
 
+// ===== 调度控制：暂停日 + 当日幂等 =====
+// control.json 放仓库根目录，格式：{"pause_dates":["2026-12-13"]}
+//   - 命中暂停日期 → 当天完全不打卡
+//   - 当天 results 文件已存在 → 幂等跳过（配合错峰 cron，一天只打一次）
+function zjs_gh_fetch(string $path, string $token, string $owner, string $repo): ?string {
+    $u = "https://api.github.com/repos/{$owner}/{$repo}/contents/{$path}";
+    $c = curl_init($u);
+    curl_setopt_array($c, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT        => 15,
+        CURLOPT_SSL_VERIFYPEER => false,
+        CURLOPT_HTTPHEADER     => [
+            "Authorization: token {$token}",
+            "User-Agent: ZJS-Checkin-Actions",
+            "Accept: application/vnd.github.v3+json",
+        ],
+    ]);
+    $r    = curl_exec($c);
+    $code = curl_getinfo($c, CURLINFO_HTTP_CODE);
+    curl_close($c);
+    if ($code !== 200 || !$r) return null;
+    $j = json_decode($r, true);
+    return isset($j['content']) ? base64_decode($j['content']) : null;
+}
+
+$_today = date('Y-m-d');
+$_ctrlRaw = zjs_gh_fetch('control.json', $githubToken, $githubOwner, $githubRepo);
+if ($_ctrlRaw !== null) {
+    $_ctrl = json_decode($_ctrlRaw, true) ?: [];
+    if (in_array($_today, $_ctrl['pause_dates'] ?? [], true)) {
+        die("⏸️ 今日 {$_today} 命中 control.json 暂停列表，跳过打卡。\n");
+    }
+}
+if (zjs_gh_fetch("results/{$_today}.json", $githubToken, $githubOwner, $githubRepo) !== null) {
+    die("✅ 今日 {$_today} 已有 results 文件，幂等跳过重复打卡。\n");
+}
+echo "▶️ 调度检查通过：{$_today} 未暂停、未打卡，开始执行。\n\n";
+
 echo "═══════════════════════════════════════════════════\n";
 echo "  紫金山新闻自动打卡 v3（api.zjsnews.cn）\n";
 echo "  数据源: {$source}\n";
