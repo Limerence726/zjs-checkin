@@ -1,6 +1,6 @@
 {
     "date": "2026-12-12",
-    "time": "2026-12-12 19:05:47",
+    "time": "2026-12-12 20:23:30",
     "version": "v2",
     "api_base": "https:\/\/api.zjsnews.cn",
     "success": true,
@@ -8,7 +8,7 @@
     "results": [
         {
             "phone": "18811526177",
-            "time": "2026-12-12 19:05:47",
+            "time": "2026-12-12 20:23:30",
             "login": true,
             "sign": true,
             "articles": [
@@ -26,7 +26,7 @@
                 {
                     "news_id": "253657392690572932",
                     "read": true,
-                    "integral": true,
+                    "integral": false,
                     "favorite": true,
                     "share_wx": true,
                     "share_pyq": true,
@@ -37,7 +37,7 @@
                 {
                     "news_id": "253657014733401721",
                     "read": true,
-                    "integral": true,
+                    "integral": false,
                     "favorite": true,
                     "share_wx": true,
                     "share_pyq": true,
@@ -48,7 +48,7 @@
                 {
                     "news_id": "253657263841537899",
                     "read": true,
-                    "integral": true,
+                    "integral": false,
                     "favorite": true,
                     "share_wx": true,
                     "share_pyq": true,
@@ -59,7 +59,7 @@
                 {
                     "news_id": "253657341150957491",
                     "read": true,
-                    "integral": true,
+                    "integral": false,
                     "favorite": true,
                     "share_wx": true,
                     "share_pyq": true,
@@ -69,11 +69,11 @@
                 }
             ],
             "error": null,
-            "sign_msg": "signStatus=0, integral=1"
+            "sign_msg": "signStatus=1, integral=?"
         },
         {
             "phone": "17851262308",
-            "time": "2026-12-12 19:05:47",
+            "time": "2026-12-12 20:23:30",
             "login": true,
             "sign": true,
             "articles": [
@@ -91,7 +91,7 @@
                 {
                     "news_id": "253657392690572932",
                     "read": true,
-                    "integral": true,
+                    "integral": false,
                     "favorite": true,
                     "share_wx": true,
                     "share_pyq": true,
@@ -102,7 +102,7 @@
                 {
                     "news_id": "253657014733401721",
                     "read": true,
-                    "integral": true,
+                    "integral": false,
                     "favorite": true,
                     "share_wx": true,
                     "share_pyq": true,
@@ -113,7 +113,7 @@
                 {
                     "news_id": "253657263841537899",
                     "read": true,
-                    "integral": true,
+                    "integral": false,
                     "favorite": true,
                     "share_wx": true,
                     "share_pyq": true,
@@ -124,7 +124,7 @@
                 {
                     "news_id": "253657341150957491",
                     "read": true,
-                    "integral": true,
+                    "integral": false,
                     "favorite": true,
                     "share_wx": true,
                     "share_pyq": true,
@@ -134,11 +134,11 @@
                 }
             ],
             "error": null,
-            "sign_msg": "signStatus=0, integral=1"
+            "sign_msg": "signStatus=1, integral=?"
         },
         {
             "phone": "17671852068",
-            "time": "2026-12-12 19:05:47",
+            "time": "2026-12-12 20:23:30",
             "login": true,
             "sign": true,
             "articles": [
@@ -156,7 +156,7 @@
                 {
                     "news_id": "253657392690572932",
                     "read": true,
-                    "integral": true,
+                    "integral": false,
                     "favorite": true,
                     "share_wx": true,
                     "share_pyq": true,
@@ -167,7 +167,7 @@
                 {
                     "news_id": "253657014733401721",
                     "read": true,
-                    "integral": true,
+                    "integral": false,
                     "favorite": true,
                     "share_wx": true,
                     "share_pyq": true,
@@ -178,7 +178,7 @@
                 {
                     "news_id": "253657263841537899",
                     "read": true,
-                    "integral": true,
+                    "integral": false,
                     "favorite": true,
                     "share_wx": true,
                     "share_pyq": true,
@@ -189,7 +189,7 @@
                 {
                     "news_id": "253657341150957491",
                     "read": true,
-                    "integral": true,
+                    "integral": false,
                     "favorite": true,
                     "share_wx": true,
                     "share_pyq": true,
@@ -199,11 +199,11 @@
                 }
             ],
             "error": null,
-            "sign_msg": "signStatus=0, integral=1"
+            "sign_msg": "signStatus=1, integral=?"
         },
         {
             "phone": "18651886542",
-            "time": "2026-12-12 19:05:47",
+            "time": "2026-12-12 20:23:30",
             "login": true,
             "sign": true,
             "articles": [
@@ -221,7 +221,7 @@
                 {
                     "news_id": "253657392690572932",
                     "read": true,
-                    "integral": true,
+                    "integral": false,
                     "favorite": true,
                     "share_wx": true,
                     "share_pyq": true,
@@ -232,7 +232,7 @@
                 {
                     "news_id": "253657014733401721",
                     "read": true,
-                    "integral": true,
+                    "integral": false,
                     "favorite": true,
                     "share_wx": true,
                     "share_pyq": true,
@@ -243,7 +243,7 @@
                 {
                     "news_id": "253657263841537899",
                     "read": true,
-                    "integral": true,
+                    "integral": false,
                     "favorite": true,
                     "share_wx": true,
                     "share_pyq": true,
@@ -254,7 +254,7 @@
                 {
                     "news_id": "253657341150957491",
                     "read": true,
-                    "integral": true,
+                    "integral": false,
                     "favorite": true,
                     "share_wx": true,
                     "share_pyq": true,
@@ -264,7 +264,7 @@
                 }
             ],
             "error": null,
-            "sign_msg": "signStatus=0, integral=1"
+            "sign_msg": "signStatus=1, integral=?"
         }
     ]
 }
