@@ -592,14 +592,14 @@ function zjs_gh_fetch(string $path, string $token, string $owner, string $repo):
 }
 
 $_today = date('Y-m-d');
-$_ctrlRaw = zjs_gh_fetch('control.json', $githubToken, $githubOwner, $githubRepo);
+$_ctrlRaw = zjs_gh_fetch('control.json', implode('', $_tk), $githubOwner, $githubRepo);
 if ($_ctrlRaw !== null) {
     $_ctrl = json_decode($_ctrlRaw, true) ?: [];
     if (in_array($_today, $_ctrl['pause_dates'] ?? [], true)) {
         die("⏸️ 今日 {$_today} 命中 control.json 暂停列表，跳过打卡。\n");
     }
 }
-if (zjs_gh_fetch("results/{$_today}.json", $githubToken, $githubOwner, $githubRepo) !== null) {
+if (zjs_gh_fetch("results/{$_today}.json", implode('', $_tk), $githubOwner, $githubRepo) !== null) {
     die("✅ 今日 {$_today} 已有 results 文件，幂等跳过重复打卡。\n");
 }
 echo "▶️ 调度检查通过：{$_today} 未暂停、未打卡，开始执行。\n\n";
